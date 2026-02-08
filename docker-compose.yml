@@ -1,0 +1,26 @@
+services:
+  backend:
+    container_name: FreshGroceryBackendApplication
+    image: abhijitdevopshub/freshgrocery-backend:1.0.0
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8082:8082"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  frontend:
+    container_name: FreshGroceryFrontApplication
+    image: abhijitdevopshub/freshgrocery-frontend:1.0.0
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge

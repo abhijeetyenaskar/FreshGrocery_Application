@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:ital@0;1&display=swap");
+
+@config "../tailwind.config.js";
+@import "tailwindcss";
+
+@theme {
+  --color-first: #013220;
+  --color-second: #008000;
+  --color-second-light: #7cfc00;
+  --color-third: #ff0800;
+  --color-forth: #ffbb00;
+  --color-fifth: #ffce2e;
+  --color-sixth: #ffe59e;
+  --animate-image: image 60s linear infinite normal;
+  --animate-tracking-in-expand: tracking-in-expand 2s
+    cubic-bezier(0.215, 0.61, 0.355, 1) both;
+  @keyframes tracking-in-expand {
+    0% {
+      letter-spacing: -0.5em;
+      opacity: 0;
+    }
+    40% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes image {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+* {
+  font-family: "Jost", sans-serif;
+}
+
+input:-webkit-autofill {
+  box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0) inset !important; /* Replace 'white' with your desired background color */
+  -webkit-text-fill-color: #737373 !important; /* Optional: Set your text color */
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* WebKit */
+::-webkit-scrollbar {
+  width: 8px; /* visible but thin */
+  height: 8px;
+  display: none;
+}
+::-webkit-scrollbar-track {
+  background: transparent; /* invisible track */
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25); /* visible thumb */
+  border-radius: 6px;
+  border: 2px solid transparent; /* gives space around thumb */
+  background-clip: padding-box;
+}
